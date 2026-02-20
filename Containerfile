@@ -30,4 +30,5 @@ RUN useradd -m -d /opt/atheme/var atheme && \
 ENV PATH="${PATH}:/opt/atheme/bin"
 USER atheme
 WORKDIR /opt/atheme/var
-CMD ["/opt/atheme/bin/atheme-services", "-n"]
+VOLUME /opt/atheme/var
+CMD ["/opt/atheme/bin/atheme-services", "-n", "-D", "/opt/atheme/var"]
