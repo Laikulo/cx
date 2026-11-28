@@ -1,0 +1,7 @@
+apkv3 ./edc https://repo.chimera-linux.org/apk/latest/apk-x86_64.static:/bin/apk-x86_64.static
+createrepo rockylinux:10-minimal
+edc ./oils ./uutils
+# TODO, figure out how do deal with build_args having absolute versions
+oils chimeralinux/chimera
+uutils chimeralinux/chimera
+rpmbuild-basic rockylinux:10-minimal
