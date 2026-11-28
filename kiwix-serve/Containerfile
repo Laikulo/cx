@@ -1,4 +1,4 @@
-ARG KIWIX_TOOLS_VERSION=latest
+ARG KIWIX_TOOLS_VERSION=v3.8.2
 FROM ghcr.io/laikulo/kiwix-tools:${KIWIX_TOOLS_VERSION}
 ADD --chmod=755 --chown=0:0 entrypoint /usr/local/bin/entrypoint
 RUN useradd -m kiwix -u 1000
