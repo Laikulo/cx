@@ -1,5 +1,6 @@
 FROM docker.io/library/debian:bookworm-slim as whlbuild
-ARG rknn_toolkit_whl=https://github.com/airockchip/rknn-toolkit2/raw/refs/heads/master/rknn-toolkit2/packages/x86_64/rknn_toolkit2-2.3.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+ARG rknn_version="2.3.2"
+ARG rknn_toolkit_whl=https://github.com/airockchip/rknn-toolkit2/raw/refs/tags/v${rknn_version}/rknn-toolkit2/packages/x86_64/rknn_toolkit2-${rknn_version}-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 RUN \
     apt-get update && \
     apt-get install -y python3.11 python3.11-dev python3-pip build-essential cmake && \
