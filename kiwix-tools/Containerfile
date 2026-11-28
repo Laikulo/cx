@@ -57,7 +57,7 @@ RUN \
 	make && \
 	make install
 
-ARG LIBZIM_VERSION=9.4.0
+ARG LIBZIM_VERSION=9.8.2
 ARG LIBZIM_URL=https://download.openzim.org/release/libzim/libzim-${LIBZIM_VERSION}.tar.xz
 RUN \
 	curl --fail -L# "$LIBZIM_URL" | tar -xvJ -C /usr/src/ && \
@@ -67,7 +67,7 @@ RUN \
 	ninja && \
 	ninja install
 
-ARG LIBKIWIX_VERSION=14.1.1
+ARG LIBKIWIX_VERSION=14.2.1
 ARG LIBKIWIX_URL=https://download.kiwix.org/release/libkiwix/libkiwix-${LIBKIWIX_VERSION}.tar.xz
 RUN \
 	curl --fail -L# "$LIBKIWIX_URL" | tar -xvJ -C /usr/src/ && \
@@ -77,7 +77,7 @@ RUN \
 	ninja && \
 	ninja install
 	
-ARG KIWIX_TOOLS_VERSION=3.8.1
+ARG KIWIX_TOOLS_VERSION=3.8.2
 ARG KIWIX_TOOLS_URL=https://download.kiwix.org/release/kiwix-tools/kiwix-tools-${KIWIX_TOOLS_VERSION}.tar.xz
 RUN \
 	curl --fail -L# "$KIWIX_TOOLS_URL" | tar -xvJ -C /usr/src/ && \
