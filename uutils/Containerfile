@@ -1,9 +1,9 @@
-ARG UUTILS_VER=0.12.0
 
 FROM busybox as extractor
+ARG uutils_ver=0.13.0
 RUN \
   mkdir /pkg && \
-  wget -O- https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz | tar -xvz -C /pkg --strip-components 1 
+  wget -O- https://github.com/uutils/coreutils/archive/refs/tags/${uutils_ver}.tar.gz | tar -xvz -C /pkg --strip-components 1 
 
 FROM scratch as srcpkg
 COPY --from=extractor /pkg /
@@ -12,7 +12,7 @@ FROM chimeralinux/chimera as buildbase
 RUN \
   apk update && \
   apk add cargo gmake \
-    musl-devel-static libunwind-devel-static libatomic-chimera-devel-static
+    musl-devel-static libunwind-devel-static libatomic-chimera-devel-static clang
 
 FROM buildbase as builder
 ENV RUSTFLAGS="-C target-feature=+crt-static"
